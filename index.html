@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Hoạt động Post-test Bài 8 — Điền khuyết, Nối cột, Tự luận ngắn</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#f6f4ec;
+        --surface:#fffdf7;
+        --surface-2:#eef2e4;
+        --ink:#243020;
+        --muted:#5d6c57;
+        --line:#d8dcc9;
+        --green:#2e6b31;
+        --green-deep:#1e4d23;
+        --green-soft:#e2efdb;
+        --ok:#2e7d32;
+        --ok-bg:#e3f2df;
+        --bad:#b3372c;
+        --bad-bg:#fbe9e5;
+        --amber:#a86f14;
+        --amber-bg:#faf0d7;
+        --sel:#fdf3cf;
+        --sel-line:#c99a2e;
+        --shadow:0 1px 3px rgba(36,48,32,.10),0 8px 24px rgba(36,48,32,.07);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#131711;
+          --surface:#1d241b;
+          --surface-2:#232d20;
+          --ink:#e9efe1;
+          --muted:#a9b69e;
+          --line:#3a4433;
+          --green:#8fce8a;
+          --green-deep:#a8dba2;
+          --green-soft:#26351f;
+          --ok:#8fce8a;
+          --ok-bg:#22381f;
+          --bad:#eda294;
+          --bad-bg:#3d2622;
+          --amber:#e0b45c;
+          --amber-bg:#38300f;
+          --sel:#3a3413;
+          --sel-line:#c99a2e;
+          --shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
+        }
+      }
+      *{box-sizing:border-box}
+      html{-webkit-text-size-adjust:100%}
+      body{
+        margin:0;background:var(--bg);color:var(--ink);
+        font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+        font-size:16px;line-height:1.6;
+      }
+      .wrap{max-width:860px;margin:0 auto;padding:0 16px 40px}
+
+      /* ---------- Header with field illustration ---------- */
+      header.hero{
+        position:relative;overflow:hidden;
+        border-bottom:1px solid var(--line);
+        background:linear-gradient(180deg,#cfe6ef 0%,#e9f0d8 55%,#f6f4ec 100%);
+      }
+      @media (prefers-color-scheme: dark){
+        header.hero{background:linear-gradient(180deg,#1c2a33 0%,#22301f 55%,#131711 100%)}
+      }
+      header.hero svg.scene{
+        position:absolute;inset:0;width:100%;height:100%;
+        opacity:.5;pointer-events:none;
+      }
+      .hero-inner{position:relative;max-width:860px;margin:0 auto;padding:34px 16px 26px}
+      .hero-kicker{
+        display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.04em;
+        color:var(--green-deep);background:color-mix(in srgb,var(--surface) 82%,transparent);
+        border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin-bottom:12px;
+      }
+      h1{
+        margin:0 0 8px;font-size:clamp(1.45rem,4.6vw,2.1rem);line-height:1.25;font-weight:800;
+        color:var(--green-deep);max-width:22em;
+        text-shadow:0 1px 0 rgba(255,255,255,.35);
+      }
+      @media (prefers-color-scheme: dark){ h1{text-shadow:none} }
+      .hero-sub{margin:0;font-size:1rem;color:var(--ink);font-weight:500;max-width:34em}
+
+      /* ---------- Activity sections ---------- */
+      section.act{
+        background:var(--surface);border:1px solid var(--line);border-radius:14px;
+        box-shadow:var(--shadow);padding:20px 18px 22px;margin-top:22px;
+      }
+      .act-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+      .act-badge{
+        flex:none;background:var(--green);color:#fff;font-weight:700;font-size:.85rem;
+        border-radius:8px;padding:3px 10px;letter-spacing:.02em;
+      }
+      @media (prefers-color-scheme: dark){ .act-badge{color:#14210f} }
+      h2{margin:0;font-size:1.22rem;font-weight:700;line-height:1.35}
+      .act-meta{margin:2px 0 0;font-size:.85rem;color:var(--muted)}
+      .de-bai{
+        background:var(--surface-2);border-radius:10px;padding:12px 14px;margin:14px 0 18px;
+      }
+      .de-bai .db-label{
+        display:block;font-size:.75rem;font-weight:700;letter-spacing:.08em;
+        text-transform:uppercase;color:var(--green);margin-bottom:4px;
+      }
+      .de-bai p{margin:0;font-size:.95rem}
+
+      h3.part-title{margin:20px 0 10px;font-size:1.02rem;font-weight:700;color:var(--green-deep)}
+      h3.part-title:first-of-type{margin-top:4px}
+
+      /* ---------- HĐ4 cloze ---------- */
+      .cloze p{margin:0 0 14px;font-size:1rem;line-height:2.1}
+      .cloze .blank-wrap{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}
+      .blank-num{
+        font-size:.72rem;font-weight:700;color:var(--green);
+        background:var(--green-soft);border-radius:5px;padding:1px 5px;line-height:1.4;
+      }
+      input.blank{
+        font:inherit;font-size:.95rem;color:var(--ink);
+        width:9.5em;max-width:44vw;min-height:38px;
+        border:1.5px solid var(--line);border-radius:8px;background:var(--bg);
+        padding:4px 9px;text-align:center;
+      }
+      input.blank:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
+      input.blank.ok{border-color:var(--ok);background:var(--ok-bg)}
+      input.blank.bad{border-color:var(--bad);background:var(--bad-bg)}
+      .answer-note{font-size:.82rem;color:var(--bad);font-weight:600;white-space:nowrap}
+      .answer-note b{color:var(--bad)}
+
+      /* ---------- Buttons & feedback ---------- */
+      .btn{
+        font:inherit;font-weight:600;font-size:.95rem;cursor:pointer;
+        min-height:44px;padding:10px 22px;border-radius:10px;
+        border:1.5px solid var(--green);background:var(--green);color:#fff;
+      }
+      @media (prefers-color-scheme: dark){ .btn{color:#14210f} }
+      .btn:active{transform:translateY(1px)}
+      .btn.secondary{background:transparent;color:var(--green)}
+      .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+      .score-line{font-weight:700;font-size:.98rem}
+      .score-line.good{color:var(--ok)}
+      .hint-box{
+        display:none;margin-top:14px;background:var(--amber-bg);border-radius:10px;
+        padding:12px 14px;font-size:.92rem;
+      }
+      .hint-box.show{display:block}
+      .hint-box .hb-label{font-weight:700;color:var(--amber);display:block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+      .hint-box p{margin:0}
+
+      /* ---------- HĐ5 matching ---------- */
+      .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+      @media (max-width:560px){ .match-grid{grid-template-columns:1fr 1fr;gap:10px} }
+      .col-title{font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+      .mitem{
+        display:block;width:100%;text-align:left;font:inherit;font-size:.9rem;line-height:1.45;
+        background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;
+        padding:10px 11px;margin:0 0 9px;cursor:pointer;min-height:48px;width:100%;
+      }
+      .mitem .mnum{
+        display:inline-block;font-weight:700;color:var(--green);margin-right:6px;
+      }
+      .mitem .mletter{
+        display:inline-flex;align-items:center;justify-content:center;
+        width:24px;height:24px;border-radius:50%;background:var(--green-soft);color:var(--green-deep);
+        font-weight:700;font-size:.82rem;margin-right:7px;vertical-align:-6px;flex:none;
+      }
+      .mitem.selected{border-color:var(--sel-line);background:var(--sel);box-shadow:0 0 0 2px var(--sel-line) inset}
+      .mitem.paired{border-color:var(--green)}
+      .mitem.locked-ok{border-color:var(--ok);background:var(--ok-bg);cursor:default}
+      .mitem.wrong{border-color:var(--bad);background:var(--bad-bg)}
+      .mitem.used{border-color:var(--green)}
+      .mitem.used.locked-ok{border-color:var(--ok)}
+      .pair-chip{
+        display:inline-block;margin-left:7px;background:var(--green);color:#fff;
+        font-size:.75rem;font-weight:700;border-radius:999px;padding:1px 8px;vertical-align:2px;white-space:nowrap;
+      }
+      @media (prefers-color-scheme: dark){ .pair-chip{color:#14210f} }
+      .pair-chip.ok{background:var(--ok)}
+      .explain{
+        display:none;font-size:.86rem;color:var(--ink);background:var(--ok-bg);
+        border-radius:8px;padding:8px 11px;margin:-3px 0 10px;line-height:1.5;
+      }
+      .explain.show{display:block}
+      .explain b{color:var(--ok)}
+      .match-help{font-size:.88rem;color:var(--muted);margin:0 0 12px}
+
+      /* ---------- HĐ6 essay ---------- */
+      .case{
+        border:1px solid var(--line);border-radius:12px;padding:16px 15px;margin-top:16px;background:var(--bg);
+      }
+      .case h3{margin:0 0 8px;font-size:1rem;font-weight:700;color:var(--green-deep)}
+      .case .situation{margin:0 0 10px;font-size:.96rem}
+      .case .ask{margin:0 0 12px;font-size:.93rem;color:var(--ink)}
+      .case .ask b{color:var(--green-deep)}
+      textarea.essay{
+        width:100%;font:inherit;font-size:.95rem;line-height:1.55;color:var(--ink);
+        background:var(--surface);border:1.5px solid var(--line);border-radius:10px;
+        padding:11px 12px;min-height:130px;resize:vertical;
+      }
+      textarea.essay:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
+      .model-answer{
+        display:none;margin-top:16px;background:var(--green-soft);border-radius:10px;padding:13px 15px;
+      }
+      .model-answer.show{display:block}
+      .model-answer .ma-label{font-weight:700;color:var(--green-deep);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:6px}
+      .model-answer p{margin:0 0 8px;font-size:.94rem}
+      .model-answer p:last-child{margin-bottom:0}
+      .self-grade{display:none;margin-top:14px}
+      .self-grade.show{display:block}
+      .self-grade .sg-label{font-weight:700;font-size:.92rem;margin-bottom:8px;display:block}
+      label.crit{
+        display:flex;gap:10px;align-items:flex-start;cursor:pointer;
+        border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin-bottom:9px;
+        background:var(--surface);min-height:48px;font-size:.92rem;
+      }
+      label.crit input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--green)}
+      label.crit .pts{margin-left:auto;flex:none;font-weight:700;color:var(--green-deep);white-space:nowrap}
+      .sg-total{font-weight:700;font-size:.98rem;margin-top:4px}
+      .sg-total span{color:var(--green-deep)}
+      .warn{display:none;color:var(--bad);font-size:.88rem;font-weight:600;margin-top:8px}
+      .warn.show{display:block}
+
+      footer.src{
+        margin-top:26px;padding:14px 4px 0;border-top:1px solid var(--line);
+        font-size:.82rem;color:var(--muted);line-height:1.55;
+      }
+      footer.src p{margin:0}
+    </style>
+  </head>
+  <body>
+    <header class="hero" aria-hidden="false">
+      <svg class="scene" viewBox="0 0 900 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <!-- sun -->
+        <circle cx="770" cy="52" r="30" fill="#f2c14e"/>
+        <circle cx="770" cy="52" r="44" fill="#f2c14e" opacity=".25"/>
+        <!-- distant hills -->
+        <path d="M0 96 Q150 60 320 88 T640 84 T900 78 V260 H0 Z" fill="#8fbf7a" opacity=".55"/>
+        <!-- rice terraces -->
+        <path d="M0 128 Q220 106 470 124 T900 118 V260 H0 Z" fill="#6fae57"/>
+        <path d="M0 158 Q240 138 500 154 T900 148 V260 H0 Z" fill="#5da04b"/>
+        <path d="M0 190 Q260 170 520 186 T900 180 V260 H0 Z" fill="#4c8f3e"/>
+        <path d="M0 222 Q280 204 540 218 T900 212 V260 H0 Z" fill="#3f7f34"/>
+        <!-- water glints on terraces -->
+        <path d="M40 146 q60-8 130-2 M560 140 q70-6 140 0 M120 214 q70-6 150 0 M620 206 q70-6 140 1" stroke="#dff2f7" stroke-width="4" fill="none" stroke-linecap="round" opacity=".5"/>
+        <!-- rice tufts -->
+        <g stroke="#2f6b31" stroke-width="3" stroke-linecap="round" opacity=".8">
+          <path d="M90 168 l0-14 M90 168 l-8-12 M90 168 l8-12"/>
+          <path d="M210 178 l0-14 M210 178 l-8-12 M210 178 l8-12"/>
+          <path d="M700 168 l0-14 M700 168 l-8-12 M700 168 l8-12"/>
+          <path d="M800 196 l0-14 M800 196 l-8-12 M800 196 l8-12"/>
+          <path d="M330 232 l0-14 M330 232 l-8-12 M330 232 l8-12"/>
+        </g>
+        <!-- farmer with backpack sprayer -->
+        <g>
+          <path d="M452 108 l16-22 16 22 z" fill="#e8a33d"/>
+          <circle cx="468" cy="94" r="9" fill="#8a5a33"/>
+          <path d="M468 103 v34" stroke="#33526e" stroke-width="11" stroke-linecap="round"/>
+          <rect x="478" y="104" width="17" height="26" rx="4" fill="#d8542e"/>
+          <path d="M462 112 L428 138" stroke="#33526e" stroke-width="7" stroke-linecap="round"/>
+          <path d="M474 112 L512 128" stroke="#33526e" stroke-width="7" stroke-linecap="round"/>
+          <path d="M512 128 L540 148" stroke="#555" stroke-width="4" stroke-linecap="round"/>
+          <path d="M464 137 L452 176 M472 137 L486 176" stroke="#5b4632" stroke-width="8" stroke-linecap="round"/>
+          <g fill="#eaf7fb">
+            <circle cx="552" cy="156" r="4"/><circle cx="568" cy="166" r="5" opacity=".8"/>
+            <circle cx="556" cy="176" r="4" opacity=".7"/><circle cx="576" cy="152" r="3.4" opacity=".75"/>
+            <circle cx="588" cy="170" r="4" opacity=".6"/><circle cx="540" cy="166" r="3" opacity=".8"/>
+          </g>
+        </g>
+        <!-- vegetable rows + basket -->
+        <g>
+          <path d="M596 236 q10-16 20 0 q-10 6-20 0 M636 240 q10-16 20 0 q-10 6-20 0 M676 236 q10-16 20 0 q-10 6-20 0" fill="#57a047"/>
+          <path d="M120 240 l14 16 h44 l14-16 z" fill="#b3762a"/>
+          <path d="M118 240 h76" stroke="#8a5518" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="140" cy="234" r="9" fill="#d8542e"/>
+          <circle cx="160" cy="230" r="10" fill="#e8873a"/>
+          <circle cx="178" cy="235" r="8" fill="#7cb350"/>
+        </g>
+      </svg>
+      <div class="hero-inner">
+        <span class="hero-kicker">Độc chất (DK1033) · Bài 8 — Thuốc bảo vệ thực vật</span>
+        <h1>Hoạt động Post-test Bài 8 — Điền khuyết, Nối cột, Tự luận ngắn</h1>
+        <p class="hero-sub">Từ đồng ruộng đến bàn ăn — kiểm tra lại bằng hình thức khác trắc nghiệm.</p>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <!-- ================= HĐ4 ================= -->
+      <section class="act" id="hd4">
+        <div class="act-head">
+          <span class="act-badge">HĐ4</span>
+          <h2>Điền số liệu còn thiếu</h2>
+        </div>
+        <p class="act-meta">Mục tiêu LO8 · khoảng 10 phút · tối đa 8 điểm</p>
+        <div class="de-bai">
+          <span class="db-label">Đề bài</span>
+          <p>Điền từ hoặc số còn thiếu vào 8 chỗ trống [1]–[8] trong 2 đoạn văn dưới đây. Mỗi chỗ trống chỉ có một đáp án đúng theo bài giảng.</p>
+        </div>
+
+        <div class="cloze">
+          <h3 class="part-title">Đoạn A — Phân loại độ độc cấp tính</h3>
+          <p>
+            Theo WHO, thuốc bảo vệ thực vật được chia thành 5 nhóm độc. Việt Nam gộp nhóm Ia và Ib thành nhóm
+            <span class="blank-wrap"><span class="blank-num">[1]</span><input class="blank" id="b1" type="text" aria-label="Chỗ trống 1" autocomplete="off" /><span class="answer-note" id="n1" hidden></span></span>
+            (rất độc). Nhóm II (độc trung bình) có LD50 từ
+            <span class="blank-wrap"><span class="blank-num">[2]</span><input class="blank" id="b2" type="text" aria-label="Chỗ trống 2" autocomplete="off" /><span class="answer-note" id="n2" hidden></span></span>
+            mg/kg; nhóm III (ít độc) có LD50
+            <span class="blank-wrap"><span class="blank-num">[3]</span><input class="blank" id="b3" type="text" aria-label="Chỗ trống 3" autocomplete="off" /><span class="answer-note" id="n3" hidden></span></span>
+            mg/kg; nhóm IV (rất ít độc) có LD50
+            <span class="blank-wrap"><span class="blank-num">[4]</span><input class="blank" id="b4" type="text" aria-label="Chỗ trống 4" autocomplete="off" /><span class="answer-note" id="n4" hidden></span></span>
+            mg/kg. LD50 càng
+            <span class="blank-wrap"><span class="blank-num">[5]</span><input class="blank" id="b5" type="text" aria-label="Chỗ trống 5" autocomplete="off" /><span class="answer-note" id="n5" hidden></span></span>
+            thì độc tính càng cao.
+          </p>
+
+          <h3 class="part-title">Đoạn B — Dư lượng thuốc bảo vệ thực vật</h3>
+          <p>
+            Dư lượng thuốc bảo vệ thực vật được tính bằng
+            <span class="blank-wrap"><span class="blank-num">[6]</span><input class="blank" id="b6" type="text" aria-label="Chỗ trống 6" autocomplete="off" /><span class="answer-note" id="n6" hidden></span></span>
+            chất độc/kg nông sản. Nhóm độc dư lượng 1 (rất độc): dư lượng
+            <span class="blank-wrap"><span class="blank-num">[7]</span><input class="blank" id="b7" type="text" aria-label="Chỗ trống 7" autocomplete="off" /><span class="answer-note" id="n7" hidden></span></span>
+            mg/kg; nhóm độc dư lượng 2 (độc trung bình): dư lượng
+            <span class="blank-wrap"><span class="blank-num">[8]</span><input class="blank" id="b8" type="text" aria-label="Chỗ trống 8" autocomplete="off" /><span class="answer-note" id="n8" hidden></span></span>
+            mg/kg.
+          </p>
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="check4" type="button">Kiểm tra</button>
+          <span class="score-line" id="score4" role="status"></span>
+        </div>
+        <div class="hint-box" id="hint4">
+          <span class="hb-label">Gợi ý học lại</span>
+          <p>Ngưỡng nhóm II là 50–1000 mg/kg — học theo cặp “nhóm – khoảng LD50”; nhóm độc dư lượng 1 và 2 đều dùng dấu “nhỏ hơn” (&lt;0,004 và &lt;0,02 mg/kg), còn nhóm 3 ghi “0,1 mg/kg” theo đúng cách ghi của bài giảng. Xem lại mục 8.11 và 8.12 trong bài giảng.</p>
+        </div>
+      </section>
+
+      <!-- ================= HĐ5 ================= -->
+      <section class="act" id="hd5">
+        <div class="act-head">
+          <span class="act-badge">HĐ5</span>
+          <h2>Nối đúng cặp</h2>
+        </div>
+        <p class="act-meta">Mục tiêu LO2, LO3, LO5, LO7 · khoảng 10 phút · tối đa 12 điểm</p>
+        <div class="de-bai">
+          <span class="db-label">Đề bài</span>
+          <p>Nối mỗi ý ở Cột A với đúng một ý ở Cột B (chạm vào một ý ở Cột A rồi chạm vào ý tương ứng ở Cột B). Mỗi phần có 8 ý ở Cột B nhưng chỉ 6 ý được dùng đến — 2 ý còn lại là “bẫy”.</p>
+        </div>
+
+        <h3 class="part-title">Phần A — Nối triệu chứng ngộ độc với nhóm chất độc</h3>
+        <p class="match-help">Chạm một ý ở Cột A để chọn, rồi chạm ý tương ứng ở Cột B. Chạm lại ý đã nối ở Cột A để bỏ nối và nối lại.</p>
+        <div class="match-grid" id="gridA"></div>
+        <div class="actions">
+          <button class="btn" id="checkA" type="button">Kiểm tra Phần A</button>
+          <span class="score-line" id="scoreA" role="status"></span>
+        </div>
+
+        <h3 class="part-title">Phần B — Nối nhóm chất độc với thuốc xử trí đặc hiệu</h3>
+        <p class="match-help">Chạm một ý ở Cột A để chọn, rồi chạm ý tương ứng ở Cột B. Chạm lại ý đã nối ở Cột A để bỏ nối và nối lại.</p>
+        <div class="match-grid" id="gridB"></div>
+        <div class="actions">
+          <button class="btn" id="checkB" type="button">Kiểm tra Phần B</button>
+          <span class="score-line" id="scoreB" role="status"></span>
+        </div>
+
+        <div class="hint-box" id="tip5">
+          <span class="hb-label">Mẹo học</span>
+          <p>Mỗi triệu chứng chỉ đúng với đúng một nhóm chất độc — học thuộc theo cặp “triệu chứng – nhóm chất độc”, và mỗi nhóm chỉ đúng với đúng một thuốc đặc hiệu của nó.</p>
+        </div>
+      </section>
+
+      <!-- ================= HĐ6 ================= -->
+      <section class="act" id="hd6">
+        <div class="act-head">
+          <span class="act-badge">HĐ6</span>
+          <h2>Ca trực cấp cứu: viết phương án</h2>
+        </div>
+        <p class="act-meta">Mục tiêu LO7, LO8 · khoảng 15 phút · mỗi tình huống 10 điểm</p>
+        <div class="de-bai">
+          <span class="db-label">Đề bài</span>
+          <p>Viết phương án (3–5 câu cho mỗi tình huống) thay vì chọn phương án có sẵn. Tình huống đều là giả định, không phải ca bệnh thật.</p>
+        </div>
+
+        <div class="case" id="case1">
+          <h3>Tình huống 1 — Nông dân phun thuốc trừ sâu phosphor hữu cơ <span style="color:var(--muted);font-weight:500">(giả định)</span></h3>
+          <p class="situation">Một nông dân phun thuốc trừ sâu, 2 giờ sau xuất hiện tăng tiết nước bọt, mồ hôi, dịch phế quản, co thắt phế quản, nhịp tim chậm, đồng tử co nhỏ như đầu kim, hơi thở có mùi tỏi.</p>
+          <p class="ask">Hãy viết phương án xử trí cấp cứu của bạn (3–5 câu), trả lời: <b>(a)</b> chẩn đoán nhóm chất độc nào và căn cứ vào đâu; <b>(b)</b> dùng thuốc gì, liều bao nhiêu và trong thời gian nào; <b>(c)</b> cần theo dõi và chăm sóc gì thêm.</p>
+          <textarea class="essay" id="essay1" placeholder="Viết phương án xử trí của bạn tại đây (3–5 câu)…"></textarea>
+          <p class="warn" id="warn1">Bạn hãy viết phương án trước khi nộp để đối chiếu với đáp án mẫu.</p>
+          <div class="actions">
+            <button class="btn" id="submit1" type="button">Nộp bài — xem đáp án mẫu</button>
+          </div>
+          <div class="model-answer" id="model1">
+            <span class="ma-label">Đáp án mẫu — tự đối chiếu</span>
+            <p>Ngộ độc phosphor hữu cơ — căn cứ hội chứng muscarin (tăng tiết dịch, co thắt phế quản, nhịp tim chậm, đồng tử co nhỏ như đầu kim) và hơi thở có mùi tỏi đặc trưng.</p>
+            <p>Rửa dạ dày với nhiều nước, nước ấm; dùng atropin liều cao 20–60 mg, tiêm tĩnh mạch 2, 5, 10 mg cứ 10 phút một lần cho đến khi da nóng, đồng tử giãn 5 mm, sau đó tiêm dưới da và duy trì; dùng pralidoxim 1–2 g tiêm tĩnh mạch chậm ngay trong vòng 36 giờ khi sự phosphoryl hóa còn thuận nghịch.</p>
+            <p>Đặt ống nội khí quản, hô hấp hỗ trợ có khi kéo dài đến hàng chục ngày, chú ý hút đờm dãi, chăm sóc dinh dưỡng nhất là trong trường hợp hôn mê và thở máy kéo dài, cho kháng sinh để phòng bội nhiễm.</p>
+          </div>
+          <div class="self-grade" id="grade1">
+            <span class="sg-label">Tự chấm theo tiêu chí (đối chiếu bài viết của bạn với đáp án mẫu):</span>
+            <label class="crit"><input type="checkbox" class="crit-box" data-case="1" data-pts="3" /><span>Đúng nhóm chất độc / đúng phân loại độ độc và nhóm độc dư lượng</span><span class="pts">3 điểm</span></label>
+            <label class="crit"><input type="checkbox" class="crit-box" data-case="1" data-pts="4" /><span>Đúng thuốc và liều điều trị / đúng ngưỡng và cách so sánh với ngưỡng</span><span class="pts">4 điểm</span></label>
+            <label class="crit"><input type="checkbox" class="crit-box" data-case="1" data-pts="3" /><span>Đúng căn cứ từ bài giảng (số liệu, chống chỉ định, khái niệm MRL và thời gian cách ly) và diễn đạt rõ ràng</span><span class="pts">3 điểm</span></label>
+            <p class="sg-total">Điểm tự chấm tình huống 1: <span id="total1">0/10</span></p>
+          </div>
+        </div>
+
+        <div class="case" id="case2">
+          <h3>Tình huống 2 — Đánh giá thuốc và dư lượng trên rau <span style="color:var(--muted);font-weight:500">(giả định)</span></h3>
+          <p class="situation">Một thuốc bảo vệ thực vật có LD50 đường uống ở chuột là 30 mg/kg; một lô rau phun thuốc này có dư lượng đo được 0,003 mg/kg.</p>
+          <p class="ask">Hãy viết phương án đánh giá của bạn (3–5 câu), trả lời: <b>(a)</b> xếp thuốc vào nhóm độc cấp tính nào theo cách của Việt Nam và vì sao; <b>(b)</b> xếp dư lượng vào nhóm độc dư lượng nào và vì sao; <b>(c)</b> tư vấn gì cho người tiêu dùng về MRL và thời gian cách ly.</p>
+          <textarea class="essay" id="essay2" placeholder="Viết phương án đánh giá của bạn tại đây (3–5 câu)…"></textarea>
+          <p class="warn" id="warn2">Bạn hãy viết phương án trước khi nộp để đối chiếu với đáp án mẫu.</p>
+          <div class="actions">
+            <button class="btn" id="submit2" type="button">Nộp bài — xem đáp án mẫu</button>
+          </div>
+          <div class="model-answer" id="model2">
+            <span class="ma-label">Đáp án mẫu — tự đối chiếu</span>
+            <p>LD50 30 mg/kg thấp hơn 50 mg/kg nên thuốc thuộc nhóm I (rất độc) theo cách của Việt Nam (gộp nhóm Ia và Ib thành nhóm I).</p>
+            <p>Dư lượng 0,003 mg/kg nhỏ hơn 0,004 mg/kg nên thuộc nhóm độc dư lượng 1 (rất độc).</p>
+            <p>MRL là lượng chất độc cao nhất được phép tồn lưu trong nông sản không gây ảnh hưởng đến cơ thể người và vật nuôi khi sử dụng nông sản đó làm thức ăn; thời gian cách ly là khoảng thời gian tính từ ngày cây trồng được xử lý thuốc lần cuối cùng cho đến ngày thu hoạch nông sản làm thức ăn cho người và vật nuôi mà không tổn hại đến cơ thể.</p>
+            <p>Tư vấn: không thu hoạch và không sử dụng lô rau làm thức ăn khi chưa hết thời gian cách ly; chỉ sử dụng nông sản khi dư lượng không vượt MRL.</p>
+          </div>
+          <div class="self-grade" id="grade2">
+            <span class="sg-label">Tự chấm theo tiêu chí (đối chiếu bài viết của bạn với đáp án mẫu):</span>
+            <label class="crit"><input type="checkbox" class="crit-box" data-case="2" data-pts="3" /><span>Đúng nhóm chất độc / đúng phân loại độ độc và nhóm độc dư lượng</span><span class="pts">3 điểm</span></label>
+            <label class="crit"><input type="checkbox" class="crit-box" data-case="2" data-pts="4" /><span>Đúng thuốc và liều điều trị / đúng ngưỡng và cách so sánh với ngưỡng</span><span class="pts">4 điểm</span></label>
+            <label class="crit"><input type="checkbox" class="crit-box" data-case="2" data-pts="3" /><span>Đúng căn cứ từ bài giảng (số liệu, chống chỉ định, khái niệm MRL và thời gian cách ly) và diễn đạt rõ ràng</span><span class="pts">3 điểm</span></label>
+            <p class="sg-total">Điểm tự chấm tình huống 2: <span id="total2">0/10</span></p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="src">
+        <p>Nguồn: Nguyễn Thị Thu Hạnh (2026), <i>Bài giảng Độc chất học</i>, Chương 8 (mục 8.1–8.12); Đề cương chi tiết học phần Độc chất (DK1033). Ba hoạt động này là hoạt động bổ sung sau Post-test, không thay Post-test 10 câu trắc nghiệm và không tính vào điểm mở khóa mục Ôn tập thi cuối kỳ.</p>
+      </footer>
+    </div>
+
+    <script>
+      "use strict";
+      /* ================= HĐ4 — Điền khuyết ================= */
+      function norm(s){
+        return (s || "")
+          .toLowerCase()
+          .replace(/[\u2010-\u2015]/g, "-")
+          .replace(/\s+/g, "");
+      }
+      var BLANKS = {
+        1: { accept: ["i"], show: "I" },
+        2: { accept: ["50-1000", "50đến1000", "50-1.000", "50đến1.000"], show: "50–1000" },
+        3: { accept: [">1000", ">1.000", "lớnhơn1000"], show: ">1000" },
+        4: { accept: [">>1000", ">>1.000", "lớnhơnnhiều1000"], show: ">>1000" },
+        5: { accept: ["thấp"], show: "thấp" },
+        6: { accept: ["mg", "miligam", "miligam(mg)"], show: "miligam (mg)" },
+        7: { accept: ["<0,004", "<0.004"], show: "<0,004" },
+        8: { accept: ["<0,02", "<0.02"], show: "<0,02" }
+      };
+      document.getElementById("check4").addEventListener("click", function(){
+        var score = 0;
+        for (var i = 1; i <= 8; i++){
+          var input = document.getElementById("b" + i);
+          var note = document.getElementById("n" + i);
+          var ok = BLANKS[i].accept.indexOf(norm(input.value)) !== -1;
+          input.classList.toggle("ok", ok);
+          input.classList.toggle("bad", !ok);
+          if (ok){ score++; note.hidden = true; note.textContent = ""; }
+          else { note.hidden = false; note.innerHTML = "Đáp án đúng: <b></b>"; note.querySelector("b").textContent = BLANKS[i].show; }
+        }
+        var line = document.getElementById("score4");
+        line.textContent = "Đúng " + score + "/8 chỗ trống." + (score === 8 ? " Bạn đã nắm chắc các ngưỡng của Bài 8." : " Sửa lại các chỗ tô đỏ rồi bấm Kiểm tra lần nữa.");
+        line.classList.toggle("good", score === 8);
+        document.getElementById("hint4").classList.add("show");
+      });
+      ["b1","b2","b3","b4","b5","b6","b7","b8"].forEach(function(id){
+        document.getElementById(id).addEventListener("input", function(){
+          this.classList.remove("ok","bad");
+          var n = document.getElementById("n" + id.slice(1));
+          n.hidden = true; n.textContent = "";
+        });
+      });
+
+      /* ================= HĐ5 — Nối 2 cột ================= */
+      var PART_A = {
+        grid: "gridA", checkBtn: "checkA", scoreEl: "scoreA",
+        aItems: [
+          { text: "Ói mửa, tiêu chảy, nhức đầu, co giật, giãy giụa rồi tê liệt hệ thần kinh trung ương", ans: "a",
+            explain: "Clor hữu cơ cấp tính: ói mửa, tiêu chảy, nhức đầu, co giật, giãy giụa rồi tê liệt hệ thần kinh trung ương, trụy tim mạch." },
+          { text: "Tăng tiết nước bọt, mồ hôi, dịch phế quản; co thắt phế quản; nhịp tim chậm; đồng tử co nhỏ như đầu kim", ans: "b",
+            explain: "Phosphor hữu cơ: hội chứng muscarin — tăng tiết dịch, co thắt phế quản, nhịp tim chậm, đồng tử co nhỏ như đầu kim." },
+          { text: "Triệu chứng giống ngộ độc phosphor hữu cơ, hồi phục nhanh hơn", ans: "c",
+            explain: "Carbamat: triệu chứng lâm sàng tương tự nhiễm độc cấp phosphor hữu cơ vì đều ức chế enzym cholinesterase, hồi phục nhanh hơn do liên kết yếu và thuận nghịch." },
+          { text: "Buồn nôn, tiết nước bọt, đau bụng, tiêu chảy, tim đập nhanh rồi rối loạn hô hấp, trụy tim", ans: "d",
+            explain: "Nicotin cấp tính: buồn nôn, tiết nước bọt, đau bụng, tiêu chảy, nhức đầu, chóng mặt, tim đập nhanh; nặng thì rối loạn hô hấp, ngừng thở, trụy tim." },
+          { text: "Ngộ độc chậm 3–4 ngày, tiểu ra máu, chảy máu đường tiêu hóa, chảy máu dưới da", ans: "e",
+            explain: "Warfarin: ngộ độc chậm, thường biểu hiện 3–4 ngày sau khi bị ngộ độc, với tiểu ra máu, chảy máu đường tiêu hóa, chảy máu dưới da." },
+          { text: "Các cơn co giật kiểu uốn ván nối tiếp nhau, hàm cứng, người uốn cong", ans: "f",
+            explain: "Strychnin: các cơn co giật kiểu uốn ván nối tiếp nhau, mỗi cơn cách nhau vài ba phút, hàm cứng, người uốn cong." }
+        ],
+        bItems: [
+          { id: "a", text: "Clor hữu cơ" },
+          { id: "b", text: "Phosphor hữu cơ" },
+          { id: "c", text: "Carbamat" },
+          { id: "d", text: "Nicotin" },
+          { id: "e", text: "Warfarin" },
+          { id: "f", text: "Strychnin" },
+          { id: "g", text: "Rotenon" },
+          { id: "h", text: "D.O.C (DNOC)" }
+        ],
+        bOrder: ["e","a","h","c","f","b","g","d"]
+      };
+      var PART_B = {
+        grid: "gridB", checkBtn: "checkB", scoreEl: "scoreB",
+        aItems: [
+          { text: "Phosphor hữu cơ (cần giải phóng cholinesterase)", ans: "a",
+            explain: "Phosphor hữu cơ: atropin đối kháng hội chứng muscarin, pralidoxim giải phóng cholinesterase (dùng sớm trong 36 giờ)." },
+          { text: "Clor hữu cơ (cần chống co giật)", ans: "b",
+            explain: "Clor hữu cơ: chống co giật bằng các loại barbituric, diazepam." },
+          { text: "Warfarin (cần phục hồi prothrombin)", ans: "c",
+            explain: "Warfarin: dùng vitamin K cho tới khi thời gian tạo thành prothrombin trở lại bình thường." },
+          { text: "Nicotin (cần thuốc giải độc đặc hiệu)", ans: "d",
+            explain: "Nicotin: thuốc giải độc đặc hiệu là mecamylamin (INVERSINE)." },
+          { text: "Strychnin (cần chống co giật trong buồng tối)", ans: "e",
+            explain: "Strychnin: để nạn nhân nằm trong buồng tối, yên tĩnh; dùng valium hay thiopental tiêm tĩnh mạch." },
+          { text: "2,4D và 2,4,5T (trương lực cơ co cứng, loạn nhịp thất)", ans: "f",
+            explain: "2,4D và 2,4,5T: nếu trương lực cơ co cứng và loạn nhịp thất, có thể cho quinidin sulfat." }
+        ],
+        bItems: [
+          { id: "a", text: "Atropin và pralidoxim" },
+          { id: "b", text: "Barbituric hoặc diazepam" },
+          { id: "c", text: "Vitamin K" },
+          { id: "d", text: "Mecamylamin" },
+          { id: "e", text: "Valium hoặc thiopental, để nạn nhân trong buồng tối yên tĩnh" },
+          { id: "f", text: "Quinidin sulfat" },
+          { id: "g", text: "Than hoạt và tẩy bằng MgSO<sub>4</sub>" },
+          { id: "h", text: "Hô hấp hỗ trợ và oxy liệu pháp" }
+        ],
+        bOrder: ["c","f","a","g","d","h","b","e"]
+      };
+
+      function buildMatch(part){
+        var grid = document.getElementById(part.grid);
+        var state = { pairs: {}, locked: {}, selected: null, checkedWrong: {} };
+        var colA = document.createElement("div");
+        var colB = document.createElement("div");
+        colA.innerHTML = '<p class="col-title">Cột A</p>';
+        colB.innerHTML = '<p class="col-title">Cột B</p>';
+        var aBtns = [], bBtns = {}, explains = [];
+
+        part.aItems.forEach(function(item, idx){
+          var wrap = document.createElement("div");
+          var btn = document.createElement("button");
+          btn.type = "button"; btn.className = "mitem";
+          btn.innerHTML = '<span class="mnum">' + (idx + 1) + '.</span>' + item.text +
+            '<span class="pair-chip" hidden></span>';
+          btn.addEventListener("click", function(){
+            if (state.locked[idx]) return;
+            if (state.selected === idx){
+              state.selected = null;
+              delete state.pairs[idx];
+              delete state.checkedWrong[idx];
+            } else {
+              state.selected = idx;
+            }
+            render();
+          });
+          var ex = document.createElement("div");
+          ex.className = "explain";
+          ex.innerHTML = "<b>Đúng.</b> " + item.explain;
+          wrap.appendChild(btn); wrap.appendChild(ex);
+          colA.appendChild(wrap);
+          aBtns.push(btn); explains.push(ex);
+        });
+
+        part.bOrder.forEach(function(bid){
+          var item = null;
+          part.bItems.forEach(function(b){ if (b.id === bid) item = b; });
+          var btn = document.createElement("button");
+          btn.type = "button"; btn.className = "mitem";
+          btn.innerHTML = '<span class="mletter">' + item.id + '</span>' + item.text;
+          btn.addEventListener("click", function(){
+            if (state.selected === null) {
+              /* if this B is already paired, select its A partner for re-matching */
+              for (var k in state.pairs){
+                if (state.pairs[k] === bid && !state.locked[k]){ state.selected = Number(k); render(); }
+              }
+              return;
+            }
+            var sel = state.selected;
+            /* steal: remove this B from any other unlocked A */
+            for (var k2 in state.pairs){
+              if (state.pairs[k2] === bid && Number(k2) !== sel) delete state.pairs[k2];
+            }
+            state.pairs[sel] = bid;
+            delete state.checkedWrong[sel];
+            state.selected = null;
+            render();
+          });
+          colB.appendChild(btn);
+          bBtns[bid] = btn;
+        });
+
+        grid.appendChild(colA); grid.appendChild(colB);
+
+        function render(){
+          part.aItems.forEach(function(item, idx){
+            var btn = aBtns[idx];
+            var chip = btn.querySelector(".pair-chip");
+            btn.classList.toggle("selected", state.selected === idx);
+            btn.classList.toggle("locked-ok", !!state.locked[idx]);
+            btn.classList.toggle("wrong", !!state.checkedWrong[idx]);
+            btn.classList.toggle("paired", !!state.pairs[idx] && !state.locked[idx]);
+            if (state.pairs[idx]){
+              chip.hidden = false;
+              chip.textContent = "→ " + state.pairs[idx];
+              chip.classList.toggle("ok", !!state.locked[idx]);
+            } else chip.hidden = true;
+            explains[idx].classList.toggle("show", !!state.locked[idx]);
+          });
+          for (var bid in bBtns){
+            var usedBy = null, usedLocked = false;
+            for (var k in state.pairs){
+              if (state.pairs[k] === bid){ usedBy = Number(k); usedLocked = !!state.locked[k]; }
+            }
+            bBtns[bid].classList.toggle("used", usedBy !== null);
+            bBtns[bid].classList.toggle("locked-ok", usedLocked);
+          }
+        }
+
+        document.getElementById(part.checkBtn).addEventListener("click", function(){
+          var score = 0;
+          state.checkedWrong = {};
+          part.aItems.forEach(function(item, idx){
+            if (state.locked[idx]){ score++; return; }
+            if (state.pairs[idx] === item.ans){ state.locked[idx] = true; score++; }
+            else if (state.pairs[idx]) state.checkedWrong[idx] = true;
+          });
+          if (state.selected !== null && state.checkedWrong[state.selected]) state.selected = null;
+          render();
+          var line = document.getElementById(part.scoreEl);
+          var total = part.aItems.length;
+          line.textContent = "Đúng " + score + "/" + total + " cặp." +
+            (score === total ? "" : " Các cặp tô đỏ chưa đúng — chạm vào ý ở Cột A để nối lại rồi kiểm tra tiếp.");
+          line.classList.toggle("good", score === total);
+          maybeShowTip();
+        });
+
+        part._state = state;
+        render();
+      }
+      buildMatch(PART_A);
+      buildMatch(PART_B);
+
+      function maybeShowTip(){
+        var a = PART_A._state, b = PART_B._state;
+        function allLocked(s){ return Object.keys(s.locked).length === 6; }
+        if (allLocked(a) && allLocked(b)) document.getElementById("tip5").classList.add("show");
+      }
+
+      /* ================= HĐ6 — Tự luận + tự chấm ================= */
+      [1, 2].forEach(function(n){
+        document.getElementById("submit" + n).addEventListener("click", function(){
+          var text = document.getElementById("essay" + n).value.trim();
+          var warn = document.getElementById("warn" + n);
+          if (text.length < 10){ warn.classList.add("show"); return; }
+          warn.classList.remove("show");
+          document.getElementById("model" + n).classList.add("show");
+          document.getElementById("grade" + n).classList.add("show");
+          this.textContent = "Đã nộp — đáp án mẫu ở dưới";
+        });
+      });
+      document.querySelectorAll(".crit-box").forEach(function(box){
+        box.addEventListener("change", function(){
+          var n = this.getAttribute("data-case");
+          var total = 0;
+          document.querySelectorAll('.crit-box[data-case="' + n + '"]').forEach(function(b){
+            if (b.checked) total += Number(b.getAttribute("data-pts"));
+          });
+          document.getElementById("total" + n).textContent = total + "/10";
+        });
+      });
+    </script>
+  </body>
+</html>
