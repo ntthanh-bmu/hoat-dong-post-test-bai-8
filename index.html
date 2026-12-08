@@ -151,6 +151,21 @@
       .hint-box.show{display:block}
       .hint-box .hb-label{font-weight:700;color:var(--amber);display:block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
       .hint-box p{margin:0}
+      .hint-box ul{margin:6px 0 0;padding-left:20px}
+      .hint-box li{margin:2px 0}
+      .retry-reminder{
+        display:none;margin-top:14px;background:var(--green-soft);border:1.5px solid var(--green);
+        border-radius:10px;padding:12px 14px;font-size:.92rem;font-weight:700;
+      }
+      .retry-reminder.show{display:block}
+      .self-check{
+        display:none;margin-top:14px;background:var(--green-soft);border-radius:10px;
+        padding:12px 14px;font-size:.92rem;
+      }
+      .self-check.show{display:block}
+      .self-check .sc-label{font-weight:700;color:var(--green-deep);display:block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+      .self-check ul{margin:6px 0 0;padding-left:20px}
+      .self-check li{margin:3px 0}
 
       /* ---------- HĐ5 matching ---------- */
       .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -298,7 +313,7 @@
         <p class="act-meta">Mục tiêu LO8 · khoảng 10 phút · tối đa 8 điểm</p>
         <div class="de-bai">
           <span class="db-label">Đề bài</span>
-          <p>Điền từ hoặc số còn thiếu vào 8 chỗ trống [1]–[8] trong 2 đoạn văn dưới đây. Mỗi chỗ trống chỉ có một đáp án đúng theo bài giảng.</p>
+          <p>Hãy điền từ hoặc số còn thiếu vào 8 chỗ trống [1]–[8] trong 2 đoạn văn dưới đây. Mỗi chỗ trống chỉ có một đáp án đúng theo bài giảng.</p>
         </div>
 
         <div class="cloze">
@@ -331,12 +346,14 @@
 
         <div class="actions">
           <button class="btn" id="check4" type="button">Kiểm tra</button>
+          <button class="btn secondary" id="retry4" type="button" disabled>Làm lại</button>
           <span class="score-line" id="score4" role="status"></span>
         </div>
         <div class="hint-box" id="hint4">
-          <span class="hb-label">Gợi ý học lại</span>
-          <p>Ngưỡng nhóm II là 50–1000 mg/kg — học theo cặp “nhóm – khoảng LD50”; nhóm độc dư lượng 1 và 2 đều dùng dấu “nhỏ hơn” (&lt;0,004 và &lt;0,02 mg/kg), còn nhóm 3 ghi “0,1 mg/kg” theo đúng cách ghi của bài giảng. Xem lại mục 8.11 và 8.12 trong bài giảng.</p>
+          <span class="hb-label">Gợi ý ôn tập</span>
+          <p>Ngưỡng nhóm II là 50–1000 mg/kg — học theo cặp “nhóm – khoảng LD50”; nhóm độc dư lượng 1 và 2 đều dùng dấu “nhỏ hơn” (&lt;0,004 và &lt;0,02 mg/kg), còn nhóm 3 ghi “0,1 mg/kg” theo đúng cách ghi của bài giảng. Xem lại trong bài giảng.</p>
         </div>
+        <div class="retry-reminder" id="remind4"></div>
       </section>
 
       <!-- ================= HĐ5 ================= -->
@@ -348,7 +365,7 @@
         <p class="act-meta">Mục tiêu LO2, LO3, LO5, LO7 · khoảng 10 phút · tối đa 12 điểm</p>
         <div class="de-bai">
           <span class="db-label">Đề bài</span>
-          <p>Nối mỗi ý ở Cột A với đúng một ý ở Cột B (chạm vào một ý ở Cột A rồi chạm vào ý tương ứng ở Cột B). Mỗi phần có 8 ý ở Cột B nhưng chỉ 6 ý được dùng đến — 2 ý còn lại là “bẫy”.</p>
+          <p>Hãy nối mỗi ý ở Cột A với đúng một ý ở Cột B (chạm vào một ý ở Cột A rồi chạm vào ý tương ứng ở Cột B). Mỗi phần có 8 ý ở Cột B nhưng chỉ 6 ý được dùng đến — 2 ý còn lại là “bẫy”.</p>
         </div>
 
         <h3 class="part-title">Phần A — Nối triệu chứng ngộ độc với nhóm chất độc</h3>
@@ -356,16 +373,22 @@
         <div class="match-grid" id="gridA"></div>
         <div class="actions">
           <button class="btn" id="checkA" type="button">Kiểm tra Phần A</button>
+          <button class="btn secondary" id="retryA" type="button" disabled>Làm lại</button>
           <span class="score-line" id="scoreA" role="status"></span>
         </div>
+        <div class="hint-box" id="hintA"><span class="hb-label">Gợi ý ôn tập</span><ul></ul></div>
+        <div class="retry-reminder" id="remindA"></div>
 
         <h3 class="part-title">Phần B — Nối nhóm chất độc với thuốc xử trí đặc hiệu</h3>
         <p class="match-help">Chạm một ý ở Cột A để chọn, rồi chạm ý tương ứng ở Cột B. Chạm lại ý đã nối ở Cột A để bỏ nối và nối lại.</p>
         <div class="match-grid" id="gridB"></div>
         <div class="actions">
           <button class="btn" id="checkB" type="button">Kiểm tra Phần B</button>
+          <button class="btn secondary" id="retryB" type="button" disabled>Làm lại</button>
           <span class="score-line" id="scoreB" role="status"></span>
         </div>
+        <div class="hint-box" id="hintB"><span class="hb-label">Gợi ý ôn tập</span><ul></ul></div>
+        <div class="retry-reminder" id="remindB"></div>
 
         <div class="hint-box" id="tip5">
           <span class="hb-label">Mẹo học</span>
@@ -382,7 +405,7 @@
         <p class="act-meta">Mục tiêu LO7, LO8 · khoảng 15 phút · mỗi tình huống 10 điểm</p>
         <div class="de-bai">
           <span class="db-label">Đề bài</span>
-          <p>Viết phương án (3–5 câu cho mỗi tình huống) thay vì chọn phương án có sẵn. Tình huống đều là giả định, không phải ca bệnh thật.</p>
+          <p>Hãy viết phương án (3–5 câu cho mỗi tình huống) thay vì chọn phương án có sẵn. Tình huống đều là giả định, không phải ca bệnh thật.</p>
         </div>
 
         <div class="case" id="case1">
@@ -394,6 +417,19 @@
           <div class="actions">
             <button class="btn" id="submit1" type="button">Nộp bài — xem đáp án mẫu</button>
           </div>
+          <div class="hint-box" id="hint6-1">
+            <span class="hb-label">Gợi ý ôn tập</span>
+            <p>Ôn lại biểu hiện ngộ độc phosphor hữu cơ, thuốc giải độc và thời gian dùng thuốc, cùng cách theo dõi và chăm sóc nạn nhân.</p>
+          </div>
+          <div class="self-check" id="check6-1">
+            <span class="sc-label">Tự kiểm tra lại</span>
+            <ul>
+              <li>Đã nêu đúng nhóm chất độc và căn cứ nhận diện (hội chứng và mùi đặc trưng) chưa?</li>
+              <li>Đã nêu đủ thuốc, liều và thời gian dùng thuốc giải độc chưa?</li>
+              <li>Đã nêu theo dõi hô hấp, hút đờm dãi, chăm sóc dinh dưỡng và phòng bội nhiễm chưa?</li>
+            </ul>
+          </div>
+          <div class="retry-reminder" id="remind6-1"></div>
           <div class="model-answer" id="model1">
             <span class="ma-label">Đáp án mẫu — tự đối chiếu</span>
             <p>Ngộ độc phosphor hữu cơ — căn cứ hội chứng muscarin (tăng tiết dịch, co thắt phế quản, nhịp tim chậm, đồng tử co nhỏ như đầu kim) và hơi thở có mùi tỏi đặc trưng.</p>
@@ -418,6 +454,19 @@
           <div class="actions">
             <button class="btn" id="submit2" type="button">Nộp bài — xem đáp án mẫu</button>
           </div>
+          <div class="hint-box" id="hint6-2">
+            <span class="hb-label">Gợi ý ôn tập</span>
+            <p>Ôn lại phân loại thuốc bảo vệ thực vật theo độ độc cấp tính và theo nhóm độc dư lượng, cùng khái niệm MRL và thời gian cách ly.</p>
+          </div>
+          <div class="self-check" id="check6-2">
+            <span class="sc-label">Tự kiểm tra lại</span>
+            <ul>
+              <li>Đã xếp đúng nhóm độc cấp tính theo cách của Việt Nam và giải thích vì sao chưa?</li>
+              <li>Đã xếp đúng nhóm độc dư lượng và giải thích vì sao chưa?</li>
+              <li>Đã nêu đúng khái niệm MRL và thời gian cách ly, cùng lời tư vấn cho người tiêu dùng chưa?</li>
+            </ul>
+          </div>
+          <div class="retry-reminder" id="remind6-2"></div>
           <div class="model-answer" id="model2">
             <span class="ma-label">Đáp án mẫu — tự đối chiếu</span>
             <p>LD50 30 mg/kg thấp hơn 50 mg/kg nên thuốc thuộc nhóm I (rất độc) theo cách của Việt Nam (gộp nhóm Ia và Ib thành nhóm I).</p>
@@ -459,8 +508,25 @@
         7: { accept: ["<0,004", "<0.004"], show: "<0,004" },
         8: { accept: ["<0,02", "<0.02"], show: "<0,02" }
       };
+      var REMINDER_PT = 'Bạn chỉ còn 1 lần làm lại. Hãy đọc kỹ lý thuyết trước khi làm lần 2 — chỉ khi làm đúng bạn mới hoàn thành nhiệm vụ Post-test của mình, vì vậy hãy tập trung làm bài.';
+      var attempts4 = 0;
+      var retry4Used = false;
+      var HINTS4 = {
+        1: "Ôn lại phân loại thuốc bảo vệ thực vật theo độ độc cấp tính — cách Việt Nam gộp nhóm Ia và Ib thành một nhóm.",
+        2: "Ôn lại khoảng LD50 của nhóm độc trung bình (nhóm II) trong phân loại theo độ độc cấp tính.",
+        3: "Ôn lại khoảng LD50 của nhóm ít độc (nhóm III) trong phân loại theo độ độc cấp tính.",
+        4: "Ôn lại khoảng LD50 của nhóm rất ít độc (nhóm IV) trong phân loại theo độ độc cấp tính.",
+        5: "Ôn lại mối liên quan giữa LD50 và độc tính.",
+        6: "Ôn lại đơn vị tính dư lượng thuốc bảo vệ thực vật trên nông sản.",
+        7: "Ôn lại ngưỡng dư lượng của nhóm độc dư lượng 1 (rất độc).",
+        8: "Ôn lại ngưỡng dư lượng của nhóm độc dư lượng 2 (độc trung bình)."
+      };
+      var HINT4_EXPLAIN_HTML = '<span class="hb-label">Gợi ý ôn tập</span><p>Ngưỡng nhóm II là 50–1000 mg/kg — học theo cặp “nhóm – khoảng LD50”; nhóm độc dư lượng 1 và 2 đều dùng dấu “nhỏ hơn” (&lt;0,004 và &lt;0,02 mg/kg), còn nhóm 3 ghi “0,1 mg/kg” theo đúng cách ghi của bài giảng. Xem lại trong bài giảng.</p>';
       document.getElementById("check4").addEventListener("click", function(){
+        if (attempts4 >= 2) return;
+        attempts4++;
         var score = 0;
+        var wrong = [];
         for (var i = 1; i <= 8; i++){
           var input = document.getElementById("b" + i);
           var note = document.getElementById("n" + i);
@@ -468,12 +534,62 @@
           input.classList.toggle("ok", ok);
           input.classList.toggle("bad", !ok);
           if (ok){ score++; note.hidden = true; note.textContent = ""; }
-          else { note.hidden = false; note.innerHTML = "Đáp án đúng: <b></b>"; note.querySelector("b").textContent = BLANKS[i].show; }
+          else {
+            wrong.push(i);
+            if (attempts4 === 2){ note.hidden = false; note.innerHTML = "Đáp án đúng: <b></b>"; note.querySelector("b").textContent = BLANKS[i].show; }
+            else { note.hidden = true; note.textContent = ""; }
+          }
         }
         var line = document.getElementById("score4");
-        line.textContent = "Đúng " + score + "/8 chỗ trống." + (score === 8 ? " Bạn đã nắm chắc các ngưỡng của Bài 8." : " Sửa lại các chỗ tô đỏ rồi bấm Kiểm tra lần nữa.");
-        line.classList.toggle("good", score === 8);
-        document.getElementById("hint4").classList.add("show");
+        var hint4 = document.getElementById("hint4");
+        var remind4 = document.getElementById("remind4");
+        if (score === 8){
+          line.textContent = "Đúng 8/8 chỗ trống. Bạn đã nắm chắc các ngưỡng của Bài 8.";
+          line.classList.add("good");
+          hint4.innerHTML = HINT4_EXPLAIN_HTML;
+          hint4.classList.add("show");
+          remind4.classList.remove("show");
+          document.getElementById("retry4").disabled = true;
+        } else if (attempts4 === 1){
+          line.textContent = "Đúng " + score + "/8 chỗ trống. Các chỗ tô đỏ chưa đúng — đọc gợi ý ôn tập bên dưới rồi bấm Làm lại (chỉ được làm lại 1 lần).";
+          line.classList.remove("good");
+          hint4.innerHTML = '<span class="hb-label">Gợi ý ôn tập</span>';
+          var ul = document.createElement("ul");
+          wrong.forEach(function(i){
+            var li = document.createElement("li");
+            li.textContent = "[" + i + "] " + HINTS4[i];
+            ul.appendChild(li);
+          });
+          hint4.appendChild(ul);
+          hint4.classList.add("show");
+          remind4.textContent = REMINDER_PT;
+          remind4.classList.add("show");
+          document.getElementById("retry4").disabled = false;
+        } else {
+          line.textContent = "Đúng " + score + "/8 chỗ trống. Đáp án đúng đã được hiện cho các chỗ còn sai — hãy đọc kỹ rồi đối chiếu với bài giảng.";
+          line.classList.remove("good");
+          hint4.innerHTML = HINT4_EXPLAIN_HTML;
+          hint4.classList.add("show");
+          remind4.classList.remove("show");
+          document.getElementById("retry4").disabled = true;
+        }
+      });
+      document.getElementById("retry4").addEventListener("click", function(){
+        if (attempts4 !== 1 || retry4Used) return;
+        retry4Used = true;
+        for (var i = 1; i <= 8; i++){
+          var input = document.getElementById("b" + i);
+          var note = document.getElementById("n" + i);
+          if (input.classList.contains("bad")){
+            input.value = "";
+            input.classList.remove("bad");
+            note.hidden = true; note.textContent = "";
+          }
+        }
+        document.getElementById("score4").textContent = "";
+        document.getElementById("hint4").classList.remove("show");
+        document.getElementById("remind4").classList.remove("show");
+        this.disabled = true;
       });
       ["b1","b2","b3","b4","b5","b6","b7","b8"].forEach(function(id){
         document.getElementById(id).addEventListener("input", function(){
@@ -510,7 +626,16 @@
           { id: "g", text: "Rotenon" },
           { id: "h", text: "D.O.C (DNOC)" }
         ],
-        bOrder: ["e","a","h","c","f","b","g","d"]
+        bOrder: ["e","a","h","c","f","b","g","d"],
+        hintEl: "hintA", remindEl: "remindA", retryBtn: "retryA",
+        hints: [
+          "Ôn lại biểu hiện ngộ độc cấp của nhóm clor hữu cơ.",
+          "Ôn lại hội chứng muscarin trong ngộ độc phosphor hữu cơ.",
+          "Ôn lại điểm khác giữa ngộ độc carbamat và ngộ độc phosphor hữu cơ về tốc độ hồi phục.",
+          "Ôn lại biểu hiện ngộ độc cấp của nicotin.",
+          "Ôn lại thời gian xuất hiện biểu hiện ngộ độc warfarin.",
+          "Ôn lại biểu hiện co giật trong ngộ độc strychnin."
+        ]
       };
       var PART_B = {
         grid: "gridB", checkBtn: "checkB", scoreEl: "scoreB",
@@ -538,12 +663,21 @@
           { id: "g", text: "Than hoạt và tẩy bằng MgSO<sub>4</sub>" },
           { id: "h", text: "Hô hấp hỗ trợ và oxy liệu pháp" }
         ],
-        bOrder: ["c","f","a","g","d","h","b","e"]
+        bOrder: ["c","f","a","g","d","h","b","e"],
+        hintEl: "hintB", remindEl: "remindB", retryBtn: "retryB",
+        hints: [
+          "Ôn lại thuốc giải độc trong ngộ độc phosphor hữu cơ và thời gian dùng thuốc.",
+          "Ôn lại thuốc chống co giật dùng trong ngộ độc clor hữu cơ.",
+          "Ôn lại thuốc dùng để phục hồi prothrombin trong ngộ độc warfarin.",
+          "Ôn lại thuốc giải độc đặc hiệu của nicotin.",
+          "Ôn lại cách xử trí co giật trong ngộ độc strychnin.",
+          "Ôn lại thuốc dùng khi trương lực cơ co cứng và loạn nhịp thất trong ngộ độc 2,4D và 2,4,5T."
+        ]
       };
 
       function buildMatch(part){
         var grid = document.getElementById(part.grid);
-        var state = { pairs: {}, locked: {}, selected: null, checkedWrong: {} };
+        var state = { pairs: {}, locked: {}, selected: null, checkedWrong: {}, attempts: 0, retryUsed: false };
         var colA = document.createElement("div");
         var colB = document.createElement("div");
         colA.innerHTML = '<p class="col-title">Cột A</p>';
@@ -569,7 +703,9 @@
           });
           var ex = document.createElement("div");
           ex.className = "explain";
-          ex.innerHTML = "<b>Đúng.</b> " + item.explain;
+          /* STRICT: explanation text is filled in by render() only when allowed
+             (attempt 2, or the part fully correct); never present in the DOM before. */
+          ex.innerHTML = "<b>Đúng.</b>";
           wrap.appendChild(btn); wrap.appendChild(ex);
           colA.appendChild(wrap);
           aBtns.push(btn); explains.push(ex);
@@ -618,6 +754,14 @@
               chip.textContent = "→ " + state.pairs[idx];
               chip.classList.toggle("ok", !!state.locked[idx]);
             } else chip.hidden = true;
+            /* STRICT: on a partially-correct attempt 1, a locked correct pair shows
+               only "Đúng." — its explanation would help pair the remaining items.
+               Full explanations appear only on attempt 2 or when the part is fully correct. */
+            var showFullExpl = state.attempts >= 2 ||
+              part.aItems.every(function(it, i){ return !!state.locked[i]; });
+            explains[idx].innerHTML = showFullExpl
+              ? "<b>Đúng.</b> " + part.aItems[idx].explain
+              : "<b>Đúng.</b>";
             explains[idx].classList.toggle("show", !!state.locked[idx]);
           });
           for (var bid in bBtns){
@@ -631,21 +775,71 @@
         }
 
         document.getElementById(part.checkBtn).addEventListener("click", function(){
+          if (state.attempts >= 2) return;
+          state.attempts++;
           var score = 0;
+          var wrongIdx = [];
           state.checkedWrong = {};
           part.aItems.forEach(function(item, idx){
             if (state.locked[idx]){ score++; return; }
             if (state.pairs[idx] === item.ans){ state.locked[idx] = true; score++; }
-            else if (state.pairs[idx]) state.checkedWrong[idx] = true;
+            else {
+              wrongIdx.push(idx);
+              if (state.pairs[idx]) state.checkedWrong[idx] = true;
+            }
           });
           if (state.selected !== null && state.checkedWrong[state.selected]) state.selected = null;
-          render();
           var line = document.getElementById(part.scoreEl);
           var total = part.aItems.length;
-          line.textContent = "Đúng " + score + "/" + total + " cặp." +
-            (score === total ? "" : " Các cặp tô đỏ chưa đúng — chạm vào ý ở Cột A để nối lại rồi kiểm tra tiếp.");
-          line.classList.toggle("good", score === total);
+          var hintEl = document.getElementById(part.hintEl);
+          var remindEl = document.getElementById(part.remindEl);
+          if (score === total){
+            render();
+            line.textContent = "Đúng " + total + "/" + total + " cặp.";
+            line.classList.add("good");
+            hintEl.classList.remove("show");
+            remindEl.classList.remove("show");
+            document.getElementById(part.retryBtn).disabled = true;
+          } else if (state.attempts === 1){
+            render();
+            line.textContent = "Đúng " + score + "/" + total + " cặp. Các cặp tô đỏ chưa đúng — đọc gợi ý ôn tập bên dưới rồi bấm Làm lại để nối lại (chỉ được làm lại 1 lần).";
+            line.classList.remove("good");
+            hintEl.innerHTML = '<span class="hb-label">Gợi ý ôn tập</span>';
+            var ul = document.createElement("ul");
+            wrongIdx.forEach(function(idx){
+              var li = document.createElement("li");
+              li.textContent = part.hints[idx];
+              ul.appendChild(li);
+            });
+            hintEl.appendChild(ul);
+            hintEl.classList.add("show");
+            remindEl.textContent = REMINDER_PT;
+            remindEl.classList.add("show");
+            document.getElementById(part.retryBtn).disabled = false;
+          } else {
+            line.textContent = "Đúng " + score + "/" + total + " cặp. Đáp án đúng đã được hiện cho các cặp còn lại — hãy đọc kỹ phần giải thích.";
+            line.classList.remove("good");
+            part.aItems.forEach(function(item, idx){
+              if (!state.locked[idx]){ state.pairs[idx] = item.ans; state.locked[idx] = true; }
+            });
+            state.checkedWrong = {};
+            render();
+            hintEl.classList.remove("show");
+            remindEl.classList.remove("show");
+            document.getElementById(part.retryBtn).disabled = true;
+          }
           maybeShowTip();
+        });
+        document.getElementById(part.retryBtn).addEventListener("click", function(){
+          if (state.attempts !== 1 || state.retryUsed) return;
+          state.retryUsed = true;
+          for (var k in state.pairs){ if (!state.locked[Number(k)]) delete state.pairs[k]; }
+          state.checkedWrong = {};
+          state.selected = null;
+          render();
+          document.getElementById(part.hintEl).classList.remove("show");
+          document.getElementById(part.remindEl).classList.remove("show");
+          this.disabled = true;
         });
 
         part._state = state;
@@ -661,15 +855,31 @@
       }
 
       /* ================= HĐ6 — Tự luận + tự chấm ================= */
+      var essayAttempts = { 1: 0, 2: 0 };
       [1, 2].forEach(function(n){
         document.getElementById("submit" + n).addEventListener("click", function(){
+          if (essayAttempts[n] >= 2) return;
           var text = document.getElementById("essay" + n).value.trim();
           var warn = document.getElementById("warn" + n);
           if (text.length < 10){ warn.classList.add("show"); return; }
           warn.classList.remove("show");
-          document.getElementById("model" + n).classList.add("show");
-          document.getElementById("grade" + n).classList.add("show");
-          this.textContent = "Đã nộp — đáp án mẫu ở dưới";
+          essayAttempts[n]++;
+          if (essayAttempts[n] === 1){
+            document.getElementById("hint6-" + n).classList.add("show");
+            document.getElementById("check6-" + n).classList.add("show");
+            var rem = document.getElementById("remind6-" + n);
+            rem.textContent = REMINDER_PT;
+            rem.classList.add("show");
+            this.textContent = "Nộp lần 2 — xem đáp án mẫu";
+          } else {
+            document.getElementById("hint6-" + n).classList.remove("show");
+            document.getElementById("check6-" + n).classList.remove("show");
+            document.getElementById("remind6-" + n).classList.remove("show");
+            document.getElementById("model" + n).classList.add("show");
+            document.getElementById("grade" + n).classList.add("show");
+            this.textContent = "Đã nộp — đáp án mẫu ở dưới";
+            this.disabled = true;
+          }
         });
       });
       document.querySelectorAll(".crit-box").forEach(function(box){
